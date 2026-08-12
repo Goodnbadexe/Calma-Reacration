@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 type Size = 'xl' | '2xl' | '3xl' | '4xl'
 

@@ -195,3 +195,9 @@ export const projectsData: ProjectEntry[] = [
     }
   }
 ]
+
+export function getProjectBySlug(slug: string): ProjectEntry | undefined {
+  return projectsData.find(
+    (p) => p.slugAR === slug || p.slugEN === slug || p.id === slug
+  )
+}

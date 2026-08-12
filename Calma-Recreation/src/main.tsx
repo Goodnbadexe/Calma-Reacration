@@ -13,6 +13,7 @@ const ProjectsPage = lazy(() => import('./pages/english/Projects/ProjectsPage'))
 const ProjectPage = lazy(() => import('./pages/ProjectPage'))
 const Register = lazy(() => import('./pages/english/Register/Register'))
 const Contact = lazy(() => import('./pages/english/Contact/Contact'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 // Arabic Pages
 const ArabicHome = lazy(() => import('./pages/arabic/الرئيسية/الرئيسية'))
@@ -87,8 +88,12 @@ createRoot(document.getElementById('root')!).render(
                   <Route path="/ar/projects/floor" element={<ProjectsFloor />} />
                   <Route path="/ar/projects/townhouse" element={<ProjectsTownHouse />} />
                   <Route path="/ar/projects/office" element={<ProjectsOffice />} />
+                  {/* Dynamic project detail pages. The live site serves an /en prefix too. */}
+                  <Route path="/ar/projects/:slug" element={<ProjectPage />} />
+                  <Route path="/en/projects/:slug" element={<ProjectPage />} />
 
-                  {/* Test Routes */}
+                  {/* 404 fallback so an unknown route renders a page, not a blank screen */}
+                  <Route path="*" element={<NotFound />} />
                 </Route>
               </Routes>
             </Suspense>
